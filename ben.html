@@ -1,857 +1,835 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BenKormos // minimal</title>
-
-    <script>
-        (function () {
-            var saved = localStorage.getItem('synergy-theme');
-            var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-            document.documentElement.setAttribute('data-theme', theme);
-        })();
-    </script>
-
-    <link rel="icon" type="image/jpeg" href="pictures/benkormos.profilbild.jpg">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/benkormos/style.css">
-
-    <style>
-        /* ============================================================
-           MINIMALIST / FUTURISTIC DESIGN – völlig neuer Stil
-           ============================================================ */
-
-        :root {
-            --bg-body: #f5f5f5;
-            --bg-surface: #ffffff;
-            --bg-elevated: #f0f0f0;
-            --bg-card: #ffffff;
-            
-            --border-subtle: rgba(0, 0, 0, 0.06);
-            --border-visible: rgba(0, 0, 0, 0.1);
-            --border-active: rgba(0, 0, 0, 0.2);
-            
-            --text-primary: #1a1a1a;
-            --text-secondary: #4a4a4a;
-            --text-muted: #8a8a8a;
-            --text-inverse: #ffffff;
-            
-            --accent: #2d7aff;
-            --accent-hover: #1a5fd9;
-            --accent-glow: rgba(45, 122, 255, 0.15);
-            
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.08);
-            
-            --radius: 12px;
-            --radius-sm: 6px;
-            --radius-pill: 100px;
-            
-            --font-sans: 'Inter', -apple-system, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-            
-            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        [data-theme="dark"] {
-            --bg-body: #0d0d0d;
-            --bg-surface: #1a1a1a;
-            --bg-elevated: #262626;
-            --bg-card: #1a1a1a;
-            --border-subtle: rgba(255, 255, 255, 0.06);
-            --border-visible: rgba(255, 255, 255, 0.1);
-            --border-active: rgba(255, 255, 255, 0.18);
-            --text-primary: #f0f0f0;
-            --text-secondary: #b0b0b0;
-            --text-muted: #6a6a6a;
-            --text-inverse: #0d0d0d;
-            --accent: #4a8aff;
-            --accent-hover: #6aa0ff;
-            --accent-glow: rgba(74, 138, 255, 0.15);
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: var(--bg-body);
-            color: var(--text-secondary);
-            font-family: var(--font-sans);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 100px 24px 60px;
-            transition: background 0.4s, color 0.4s;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 720px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            opacity: 0;
-        }
-
-        @keyframes fade-up {
-            0% { opacity: 0; transform: translateY(30px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-
-        /* --- NAVBAR --- */
-        .navbar {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 40px);
-            max-width: 1100px;
-            height: 56px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-pill);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 24px;
-            z-index: 1000;
-            box-shadow: var(--shadow-sm);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            transition: background 0.4s, border-color 0.4s;
-        }
-
-        .nav-logo {
-            font-weight: 700;
-            font-size: 1rem;
-            letter-spacing: -0.5px;
-            color: var(--text-primary);
-            text-decoration: none;
-        }
-        .nav-logo span { color: var(--accent); }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .nav-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 14px;
-            font-family: var(--font-sans);
-            font-size: 0.75rem;
-            font-weight: 500;
-            text-decoration: none;
-            color: var(--text-muted);
-            border-radius: var(--radius-pill);
-            transition: var(--transition);
-            background: transparent;
-            border: none;
-            cursor: pointer;
-        }
-
-        .nav-btn:hover {
-            color: var(--text-primary);
-            background: var(--bg-elevated);
-        }
-
-        .theme-toggle-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px;
-            height: 34px;
-            color: var(--text-muted);
-            background: transparent;
-            border: none;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: var(--transition);
-            font-size: 0.9rem;
-        }
-
-        .theme-toggle-btn:hover {
-            color: var(--text-primary);
-            background: var(--bg-elevated);
-        }
-
-        .spotify-btn {
-            max-width: 180px;
-            gap: 8px;
-            border: 1px solid var(--border-subtle);
-            background: var(--bg-elevated);
-        }
-
-        .spotify-btn:hover {
-            border-color: var(--accent);
-            background: var(--bg-surface);
-        }
-
-        .spotify-art {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-            object-fit: cover;
-            background: var(--bg-body);
-        }
-
-        .spotify-track-info {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.2;
-            overflow: hidden;
-            text-align: left;
-        }
-
-        .spotify-label {
-            font-size: 0.45rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .spotify-track-info .track-name {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 120px;
-            color: var(--text-primary);
-            font-size: 0.6rem;
-            font-weight: 500;
-        }
-
-        @media (max-width: 620px) {
-            .spotify-track-info { display: none; }
-            .spotify-btn { max-width: none; padding: 6px 10px; }
-        }
-
-        /* --- HEADER --- */
-        .hub-header {
-            text-align: center;
-            padding: 10px 0;
-        }
-
-        .avatar-mainframe {
-            display: inline-block;
-            margin-bottom: 14px;
-            width: 80px;
-            height: 80px;
-            position: relative;
-        }
-
-        .hub-avatar {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 2px solid var(--border-visible);
-            transition: var(--transition);
-        }
-
-        .avatar-mainframe:hover .hub-avatar {
-            transform: scale(1.04);
-            border-color: var(--accent);
-        }
-
-        .hub-title {
-            font-weight: 700;
-            font-size: 2.4rem;
-            letter-spacing: -1px;
-            color: var(--text-primary);
-        }
-
-        .hub-title span { color: var(--accent); }
-
-        .hub-tagline {
-            color: var(--text-muted);
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-        }
-
-        /* --- PANELS --- */
-        .panel {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius);
-            padding: 24px 28px;
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-        }
-
-        .panel:hover {
-            box-shadow: var(--shadow-md);
-            border-color: var(--border-visible);
-        }
-
-        .panel-title {
-            font-weight: 600;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text-muted);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .panel-title span:first-child { display: flex; align-items: center; gap: 10px; }
-        .panel-title i { font-size: 0.9rem; }
-        .panel-title .badge {
-            font-family: var(--font-mono);
-            font-size: 0.5rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            background: var(--bg-elevated);
-            padding: 2px 12px;
-            border-radius: var(--radius-pill);
-        }
-
-        /* --- BIO --- */
-        .bio-text {
-            font-size: 0.9rem;
-            line-height: 1.7;
-            color: var(--text-secondary);
-        }
-
-        /* --- GRID --- */
-        .holo-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-        }
-
-        .profile-node {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            padding: 20px 8px 16px;
-            text-align: center;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: var(--transition);
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .profile-node:hover {
-            border-color: var(--accent);
-            background: var(--bg-surface);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .profile-node .avatar-fallback {
-            font-size: 1.6rem;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-            transition: var(--transition);
-        }
-
-        .profile-node:hover .avatar-fallback {
-            color: var(--accent);
-        }
-
-        .profile-node h4 {
-            font-weight: 600;
-            font-size: 0.8rem;
-            color: var(--text-primary);
-        }
-
-        .profile-node span {
-            font-size: 0.55rem;
-            color: var(--text-muted);
-        }
-
-        /* Tech Tokens */
-        .tech-matrix {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .tech-token {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-pill);
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .tech-token i { font-size: 0.9rem; }
-
-        .tech-token:hover {
-            border-color: var(--accent);
-            background: var(--bg-surface);
-            color: var(--text-primary);
-            transform: translateY(-1px);
-        }
-
-        /* Systems */
-        .sys-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .sys-node { cursor: pointer; border: none; font: inherit; }
-        .sys-node:hover { border-color: var(--accent); }
-        .sys-node:hover .avatar-fallback { color: var(--accent); }
-
-        /* OSS */
-        .oss-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            padding: 14px 18px;
-            text-decoration: none;
-            color: var(--text-secondary);
-            transition: var(--transition);
-        }
-
-        .oss-container:hover {
-            border-color: var(--accent);
-            background: var(--bg-surface);
-            transform: translateX(4px);
-        }
-
-        .oss-meta { display: flex; align-items: center; gap: 14px; }
-        .oss-meta i { font-size: 1.4rem; color: var(--text-muted); transition: var(--transition); }
-        .oss-container:hover .oss-meta i { color: var(--accent); }
-        .oss-details h4 { font-weight: 600; font-size: 0.85rem; color: var(--text-primary); }
-        .oss-details p { font-size: 0.65rem; color: var(--text-muted); }
-
-        /* FOOTER */
-        .hub-footer {
-            text-align: center;
-            padding-top: 14px;
-            border-top: 1px solid var(--border-subtle);
-            font-family: var(--font-mono);
-            font-size: 0.5rem;
-            color: var(--text-muted);
-            letter-spacing: 1px;
-        }
-
-        /* MODAL */
-        .info-modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(4px);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-        }
-
-        .info-modal-overlay.active { display: flex; }
-
-        .info-modal {
-            position: relative;
-            width: 100%;
-            max-width: 400px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-visible);
-            border-radius: var(--radius);
-            padding: 28px 28px 24px;
-            box-shadow: var(--shadow-lg);
-            animation: modal-in 0.25s ease forwards;
-        }
-
-        @keyframes modal-in {
-            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        .modal-close-btn {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            width: 28px;
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: transparent;
-            border: 1px solid var(--border-subtle);
-            border-radius: 50%;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 0.7rem;
-            transition: var(--transition);
-        }
-
-        .modal-close-btn:hover {
-            color: var(--text-primary);
-            background: var(--bg-elevated);
-        }
-
-        .modal-lead-row {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 14px;
-            padding-right: 24px;
-        }
-
-        .modal-lead-row i { font-size: 2rem; flex-shrink: 0; }
-        .modal-lead-row h3 { font-weight: 700; font-size: 1rem; color: var(--text-primary); }
-        .modal-lead-row span {
-            font-family: var(--font-mono);
-            font-size: 0.55rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .modal-desc {
-            font-size: 0.85rem;
-            line-height: 1.6;
-            color: var(--text-secondary);
-            margin-bottom: 14px;
-        }
-
-        .modal-use-box {
-            font-family: var(--font-mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.5px;
-            color: var(--accent);
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            padding: 10px 14px;
-        }
-
-        @media (max-width: 768px) {
-            .holo-grid { grid-template-columns: 1fr 1fr; }
-            .sys-grid { grid-template-columns: 1fr 1fr; }
-        }
-
-        @media (max-width: 540px) {
-            .navbar { width: calc(100% - 16px); top: 12px; padding: 0 14px; height: 50px; }
-            body { padding-top: 90px; padding-left: 12px; padding-right: 12px; }
-            .nav-btn span { display: none; }
-            .hub-title { font-size: 1.8rem; }
-            .panel { padding: 16px; }
-            .holo-grid { grid-template-columns: 1fr; }
-            .sys-grid { grid-template-columns: 1fr; }
-            .avatar-mainframe { width: 64px; height: 64px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BenKormos • verified</title>
+  <!-- Font Awesome & Devicons bleiben erhalten -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== MINIMALIST / FUTURISTIC – mit Verified-Badge ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-body: #f5f5f5;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f0f0f0;
+      --bg-card: #ffffff;
+      --border-subtle: rgba(0, 0, 0, 0.06);
+      --border-visible: rgba(0, 0, 0, 0.1);
+      --border-active: rgba(0, 0, 0, 0.2);
+      --text-primary: #1a1a1a;
+      --text-secondary: #4a4a4a;
+      --text-muted: #8a8a8a;
+      --text-inverse: #ffffff;
+      --accent: #2d7aff;
+      --accent-hover: #1a5fd9;
+      --accent-glow: rgba(45, 122, 255, 0.15);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.08);
+      --radius: 12px;
+      --radius-sm: 6px;
+      --radius-pill: 100px;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0d0d0d;
+      --bg-surface: #1a1a1a;
+      --bg-elevated: #262626;
+      --bg-card: #1a1a1a;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --border-visible: rgba(255, 255, 255, 0.1);
+      --border-active: rgba(255, 255, 255, 0.18);
+      --text-primary: #f0f0f0;
+      --text-secondary: #b0b0b0;
+      --text-muted: #6a6a6a;
+      --text-inverse: #0d0d0d;
+      --accent: #4a8aff;
+      --accent-hover: #6aa0ff;
+      --accent-glow: rgba(74, 138, 255, 0.15);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    body {
+      background: var(--bg-body);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 100px 24px 60px;
+      transition: background 0.4s, color 0.4s;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    @keyframes fade-up {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 40px);
+      max-width: 1100px;
+      height: 56px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: background 0.4s, border-color 0.4s;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--text-muted);
+      border-radius: var(--radius-pill);
+      transition: var(--transition);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    .theme-toggle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+    .theme-toggle-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    .spotify-btn {
+      max-width: 180px;
+      gap: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+    }
+    .spotify-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+    }
+    .spotify-art {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: var(--bg-body);
+    }
+    .spotify-track-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      overflow: hidden;
+      text-align: left;
+    }
+    .spotify-label {
+      font-size: 0.45rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .spotify-track-info .track-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 120px;
+      color: var(--text-primary);
+      font-size: 0.6rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 620px) {
+      .spotify-track-info { display: none; }
+      .spotify-btn { max-width: none; padding: 6px 10px; }
+    }
+
+    /* ===== HEADER ===== */
+    .hub-header {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .avatar-mainframe {
+      display: inline-block;
+      margin-bottom: 14px;
+      width: 80px;
+      height: 80px;
+      position: relative;
+    }
+    .hub-avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--border-visible);
+      transition: var(--transition);
+    }
+    .avatar-mainframe:hover .hub-avatar {
+      transform: scale(1.04);
+      border-color: var(--accent);
+    }
+
+    .hub-title {
+      font-weight: 700;
+      font-size: 2.4rem;
+      letter-spacing: -1px;
+      color: var(--text-primary);
+    }
+    .hub-title span { color: var(--accent); }
+
+    /* ----- VERIFIED BADGE (statt "VERIFIED") ----- */
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.7rem;
+      padding: 3px 12px 3px 8px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.3px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.2);
+      margin-top: 6px;
+      transition: var(--transition);
+    }
+    .verified-badge i {
+      font-size: 0.7rem;
+      color: #fff;
+    }
+    .verified-badge:hover {
+      filter: brightness(1.15);
+      transform: scale(1.02);
+    }
+
+    .hub-tagline {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-top: 8px;
+    }
+
+    /* ===== PANELS ===== */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .panel:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-visible);
+    }
+    .panel-title {
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .panel-title span:first-child { display: flex; align-items: center; gap: 10px; }
+    .panel-title i { font-size: 0.9rem; }
+    .panel-title .badge {
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      padding: 2px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .bio-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    /* ===== GRID ===== */
+    .holo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .profile-node {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 20px 8px 16px;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: var(--transition);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .profile-node:hover {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .profile-node .avatar-fallback {
+      font-size: 1.6rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      transition: var(--transition);
+    }
+    .profile-node:hover .avatar-fallback {
+      color: var(--accent);
+    }
+    .profile-node h4 {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--text-primary);
+    }
+    .profile-node span {
+      font-size: 0.55rem;
+      color: var(--text-muted);
+    }
+
+    /* Tech Tokens */
+    .tech-matrix {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tech-token {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .tech-token i { font-size: 0.9rem; }
+    .tech-token:hover {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .sys-grid { grid-template-columns: repeat(2, 1fr); }
+    .sys-node { cursor: pointer; border: none; font: inherit; }
+    .sys-node:hover { border-color: var(--accent); }
+    .sys-node:hover .avatar-fallback { color: var(--accent); }
+
+    .oss-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .oss-container:hover {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      transform: translateX(4px);
+    }
+    .oss-meta { display: flex; align-items: center; gap: 14px; }
+    .oss-meta i { font-size: 1.4rem; color: var(--text-muted); transition: var(--transition); }
+    .oss-container:hover .oss-meta i { color: var(--accent); }
+    .oss-details h4 { font-weight: 600; font-size: 0.85rem; color: var(--text-primary); }
+    .oss-details p { font-size: 0.65rem; color: var(--text-muted); }
+
+    /* FOOTER */
+    .hub-footer {
+      text-align: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* MODAL */
+    .info-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .info-modal-overlay.active { display: flex; }
+    .info-modal {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-visible);
+      border-radius: var(--radius);
+      padding: 28px 28px 24px;
+      box-shadow: var(--shadow-lg);
+      animation: modal-in 0.25s ease forwards;
+    }
+    @keyframes modal-in {
+      0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      border-radius: 50%;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.7rem;
+      transition: var(--transition);
+    }
+    .modal-close-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+    .modal-lead-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      padding-right: 24px;
+    }
+    .modal-lead-row i { font-size: 2rem; flex-shrink: 0; }
+    .modal-lead-row h3 { font-weight: 700; font-size: 1rem; color: var(--text-primary); }
+    .modal-lead-row span {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .modal-desc {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+    .modal-use-box {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+
+    @media (max-width: 768px) {
+      .holo-grid { grid-template-columns: 1fr 1fr; }
+      .sys-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      .navbar { width: calc(100% - 16px); top: 12px; padding: 0 14px; height: 50px; }
+      body { padding-top: 90px; padding-left: 12px; padding-right: 12px; }
+      .nav-btn span { display: none; }
+      .hub-title { font-size: 1.8rem; }
+      .panel { padding: 16px; }
+      .holo-grid { grid-template-columns: 1fr; }
+      .sys-grid { grid-template-columns: 1fr; }
+      .avatar-mainframe { width: 64px; height: 64px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="/" class="nav-logo">BEN<span>KORMOS</span></a>
-        <div class="nav-links">
-            <a href="/" class="nav-btn">
-                <i class="fas fa-arrow-left"></i>
-                <span>Hub</span>
-            </a>
-            <a href="#" id="spotify-widget" class="nav-btn spotify-btn" target="_blank" rel="noopener" style="display: none;">
-                <img id="spotify-art" class="spotify-art" src="" alt="">
-                <span class="spotify-track-info">
-                    <span class="spotify-label">LAST PLAYED</span>
-                    <span class="track-name" id="spotify-track-name">—</span>
-                </span>
-            </a>
-            <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Theme">
-                <i class="fas fa-gear"></i>
-            </button>
-        </div>
-    </nav>
-
-    <div class="container">
-
-        <header class="hub-header">
-            <div class="avatar-mainframe">
-                <img src="pictures/benkormos.profilbild.jpg" alt="BenKormos" class="hub-avatar">
-            </div>
-            <h1 class="hub-title">Ben<span>Kormos</span></h1>
-            <p class="hub-tagline">Owner & Systems Architect</p>
-        </header>
-
-        <section class="panel">
-            <div class="panel-title">
-                <span><i class="fas fa-terminal"></i> Identity</span>
-                <span class="badge">Bio</span>
-            </div>
-            <p class="bio-text">
-                Welcome to my space! I love building things, tinkering with code, and sharing my latest projects and favorite links right here with you.
-            </p>
-        </section>
-
-        <section class="panel">
-            <div class="panel-title">
-                <span><i class="fas fa-link"></i> Social</span>
-                <span class="badge">9 links</span>
-            </div>
-            <div class="holo-grid">
-                <a href="https://github.com/benbroc" target="_blank" class="profile-node link-node">
-                    <i class="fab fa-github avatar-fallback"></i>
-                    <h4>GitHub</h4>
-                    <span>@benbroc</span>
-                </a>
-                <a href="https://youtube.com/@benkormos" target="_blank" class="profile-node link-node">
-                    <i class="fab fa-youtube avatar-fallback"></i>
-                    <h4>YouTube</h4>
-                    <span>@benkormos</span>
-                </a>
-                <a href="https://twitch.tv/benkormos" target="_blank" class="profile-node link-node">
-                    <i class="fab fa-twitch avatar-fallback"></i>
-                    <h4>Twitch</h4>
-                    <span>benkormos</span>
-                </a>
-                <a href="https://dc.gg/ben" target="_blank" class="profile-node link-node">
-                    <i class="fab fa-discord avatar-fallback"></i>
-                    <h4>Discord</h4>
-                    <span>Join Server</span>
-                </a>
-                <a href="https://last.fm/user/ben_bro_c" target="_blank" class="profile-node link-node">
-                    <i class="fab fa-lastfm avatar-fallback"></i>
-                    <h4>Last.fm</h4>
-                    <span>ben_bro_c</span>
-                </a>
-                <a href="https://open.spotify.com/user/31i3aleb3cwqqmmbmpj67duj73qu" target="_blank" class="profile-node link-node">
-                    <i class="fab fa-spotify avatar-fallback"></i>
-                    <h4>Spotify</h4>
-                    <span>Profile</span>
-                </a>
-                <a href="https://soundcloud.com/slowed-speedcore" target="_blank" class="profile-node link-node">
-                    <i class="fab fa-soundcloud avatar-fallback"></i>
-                    <h4>SoundCloud</h4>
-                    <span>Slowed7speedcore</span>
-                </a>
-                <a href="https://steamcommunity.com/id/BenkormosCS/" target="_blank" class="profile-node link-node">
-                    <i class="fab fa-steam avatar-fallback"></i>
-                    <h4>Steam</h4>
-                    <span>KFC Chicken ater</span>
-                </a>
-                <a href="https://x.com/benkormus/" target="_blank" class="profile-node link-node">
-                    <i class="fab fa-twitter avatar-fallback"></i>
-                    <h4>X (Twitter)</h4>
-                    <span>BenKormus</span>
-                </a>
-            </div>
-        </section>
-
-        <section class="panel">
-            <div class="panel-title">
-                <span><i class="fas fa-code"></i> Tech Stack</span>
-                <span class="badge">4 langs</span>
-            </div>
-            <div class="tech-matrix">
-                <button type="button" class="tech-token" data-node="html"><i class="devicon-html5-plain" style="color: #e34c26;"></i> HTML5</button>
-                <button type="button" class="tech-token" data-node="css"><i class="devicon-css3-plain" style="color: #264de4;"></i> CSS3</button>
-                <button type="button" class="tech-token" data-node="js"><i class="devicon-javascript-plain" style="color: #f7df1e;"></i> JavaScript</button>
-                <button type="button" class="tech-token" data-node="python"><i class="devicon-python-plain" style="color: #3776ab;"></i> Python</button>
-            </div>
-        </section>
-
-        <section class="panel">
-            <div class="panel-title">
-                <span><i class="fas fa-server"></i> Systems</span>
-                <span class="badge">4 nodes</span>
-            </div>
-            <div class="holo-grid sys-grid">
-                <button type="button" class="profile-node sys-node" data-node="win10">
-                    <i class="fab fa-windows avatar-fallback"></i>
-                    <h4>Windows 10</h4>
-                    <span>Host Workstation</span>
-                </button>
-                <button type="button" class="profile-node sys-node" data-node="macos">
-                    <i class="fab fa-apple avatar-fallback"></i>
-                    <h4>macOS Ventura</h4>
-                    <span>2nd Main Machine</span>
-                </button>
-                <button type="button" class="profile-node sys-node" data-node="win11">
-                    <i class="fab fa-windows avatar-fallback"></i>
-                    <h4>Windows Server</h4>
-                    <span>Sandbox / Testing</span>
-                </button>
-                <button type="button" class="profile-node sys-node" data-node="ubuntu">
-                    <i class="fab fa-linux avatar-fallback"></i>
-                    <h4>KDE Plasma (Ubuntu 24.04)</h4>
-                    <span>Backend / Cronjobs</span>
-                </button>
-            </div>
-        </section>
-
-        <section class="panel">
-            <div class="panel-title">
-                <span><i class="fas fa-code-branch"></i> Projects</span>
-                <span class="badge">2 repos</span>
-            </div>
-            <a href="https://github.com/SynergyStation" target="_blank" class="oss-container" style="margin-bottom: 8px;">
-                <div class="oss-meta">
-                    <i class="fas fa-satellite"></i>
-                    <div class="oss-details">
-                        <h4>SYNERGYstation</h4>
-                        <p>Owner & Main Developer</p>
-                    </div>
-                </div>
-                <i class="fas fa-external-link-alt" style="font-size: 0.75rem; opacity: 0.4;"></i>
-            </a>
-            <a href="https://github.com/Benkormos" target="_blank" class="oss-container">
-                <div class="oss-meta">
-                    <i class="fas fa-code-branch"></i>
-                    <div class="oss-details">
-                        <h4>BenKormos Prod.</h4>
-                        <p>Owner & Developer</p>
-                    </div>
-                </div>
-                <i class="fas fa-external-link-alt" style="font-size: 0.75rem; opacity: 0.4;"></i>
-            </a>
-        </section>
-
-        <footer class="hub-footer">
-            // BenKormosProductions // PROFILE_NODE //
-        </footer>
+  <nav class="navbar">
+    <a href="/" class="nav-logo">BEN<span>KORMOS</span></a>
+    <div class="nav-links">
+      <a href="/" class="nav-btn"><i class="fas fa-arrow-left"></i><span>Hub</span></a>
+      <a href="#" id="spotify-widget" class="nav-btn spotify-btn" target="_blank" rel="noopener" style="display: none;">
+        <img id="spotify-art" class="spotify-art" src="" alt="">
+        <span class="spotify-track-info">
+          <span class="spotify-label">LAST PLAYED</span>
+          <span class="track-name" id="spotify-track-name">—</span>
+        </span>
+      </a>
+      <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Theme">
+        <i class="fas fa-gear"></i>
+      </button>
     </div>
+  </nav>
 
-    <!-- MODAL -->
-    <div class="info-modal-overlay" id="info-modal-overlay">
-        <div class="info-modal">
-            <button type="button" class="modal-close-btn" id="close-modal"><i class="fas fa-times"></i></button>
-            <div class="modal-lead-row">
-                <i id="m-icon"></i>
-                <div>
-                    <h3 id="m-title">Registry Node</h3>
-                    <span id="m-type">// param</span>
-                </div>
-            </div>
-            <p class="modal-desc" id="m-desc">—</p>
-            <div class="modal-use-box" id="m-use">—</div>
+  <div class="container">
+
+    <header class="hub-header">
+      <div class="avatar-mainframe">
+        <img src="pictures/benkormos.profilbild.jpg" alt="BenKormos" class="hub-avatar">
+      </div>
+      <h1 class="hub-title">Ben<span>Kormos</span></h1>
+
+      <!-- VERIFIED BADGE – das ursprüngliche "VERIFIED" wird durch dieses Abzeichen ersetzt -->
+      <div class="verified-badge">
+        <i class="fas fa-check-circle"></i> Verified
+      </div>
+
+      <p class="hub-tagline">Owner & Systems Architect</p>
+    </header>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span><i class="fas fa-terminal"></i> Identity</span>
+        <span class="badge">Bio</span>
+      </div>
+      <p class="bio-text">
+        Welcome to my space! I love building things, tinkering with code, and sharing my latest projects and favorite links right here with you.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span><i class="fas fa-link"></i> Social</span>
+        <span class="badge">9 links</span>
+      </div>
+      <div class="holo-grid">
+        <a href="https://github.com/benbroc" target="_blank" class="profile-node link-node">
+          <i class="fab fa-github avatar-fallback"></i>
+          <h4>GitHub</h4>
+          <span>@benbroc</span>
+        </a>
+        <a href="https://youtube.com/@benkormos" target="_blank" class="profile-node link-node">
+          <i class="fab fa-youtube avatar-fallback"></i>
+          <h4>YouTube</h4>
+          <span>@benkormos</span>
+        </a>
+        <a href="https://twitch.tv/benkormos" target="_blank" class="profile-node link-node">
+          <i class="fab fa-twitch avatar-fallback"></i>
+          <h4>Twitch</h4>
+          <span>benkormos</span>
+        </a>
+        <a href="https://dc.gg/ben" target="_blank" class="profile-node link-node">
+          <i class="fab fa-discord avatar-fallback"></i>
+          <h4>Discord</h4>
+          <span>Join Server</span>
+        </a>
+        <a href="https://last.fm/user/ben_bro_c" target="_blank" class="profile-node link-node">
+          <i class="fab fa-lastfm avatar-fallback"></i>
+          <h4>Last.fm</h4>
+          <span>ben_bro_c</span>
+        </a>
+        <a href="https://open.spotify.com/user/31i3aleb3cwqqmmbmpj67duj73qu" target="_blank" class="profile-node link-node">
+          <i class="fab fa-spotify avatar-fallback"></i>
+          <h4>Spotify</h4>
+          <span>Profile</span>
+        </a>
+        <a href="https://soundcloud.com/slowed-speedcore" target="_blank" class="profile-node link-node">
+          <i class="fab fa-soundcloud avatar-fallback"></i>
+          <h4>SoundCloud</h4>
+          <span>Slowed7speedcore</span>
+        </a>
+        <a href="https://steamcommunity.com/id/BenkormosCS/" target="_blank" class="profile-node link-node">
+          <i class="fab fa-steam avatar-fallback"></i>
+          <h4>Steam</h4>
+          <span>KFC Chicken ater</span>
+        </a>
+        <a href="https://x.com/benkormus/" target="_blank" class="profile-node link-node">
+          <i class="fab fa-twitter avatar-fallback"></i>
+          <h4>X (Twitter)</h4>
+          <span>BenKormus</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span><i class="fas fa-code"></i> Tech Stack</span>
+        <span class="badge">4 langs</span>
+      </div>
+      <div class="tech-matrix">
+        <button type="button" class="tech-token" data-node="html"><i class="devicon-html5-plain" style="color: #e34c26;"></i> HTML5</button>
+        <button type="button" class="tech-token" data-node="css"><i class="devicon-css3-plain" style="color: #264de4;"></i> CSS3</button>
+        <button type="button" class="tech-token" data-node="js"><i class="devicon-javascript-plain" style="color: #f7df1e;"></i> JavaScript</button>
+        <button type="button" class="tech-token" data-node="python"><i class="devicon-python-plain" style="color: #3776ab;"></i> Python</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span><i class="fas fa-server"></i> Systems</span>
+        <span class="badge">4 nodes</span>
+      </div>
+      <div class="holo-grid sys-grid">
+        <button type="button" class="profile-node sys-node" data-node="win10">
+          <i class="fab fa-windows avatar-fallback"></i>
+          <h4>Windows 10</h4>
+          <span>Host Workstation</span>
+        </button>
+        <button type="button" class="profile-node sys-node" data-node="macos">
+          <i class="fab fa-apple avatar-fallback"></i>
+          <h4>macOS Ventura</h4>
+          <span>2nd Main Machine</span>
+        </button>
+        <button type="button" class="profile-node sys-node" data-node="win11">
+          <i class="fab fa-windows avatar-fallback"></i>
+          <h4>Windows Server</h4>
+          <span>Sandbox / Testing</span>
+        </button>
+        <button type="button" class="profile-node sys-node" data-node="ubuntu">
+          <i class="fab fa-linux avatar-fallback"></i>
+          <h4>KDE Plasma (Ubuntu 24.04)</h4>
+          <span>Backend / Cronjobs</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span><i class="fas fa-code-branch"></i> Projects</span>
+        <span class="badge">2 repos</span>
+      </div>
+      <a href="https://github.com/netznetz" target="_blank" class="oss-container" style="margin-bottom: 8px;">
+        <div class="oss-meta">
+          <i class="fas fa-satellite"></i>
+          <div class="oss-details">
+            <h4>NetzNetz</h4>
+            <p>Owner & Main Developer</p>
+          </div>
         </div>
+        <i class="fas fa-external-link-alt" style="font-size: 0.75rem; opacity: 0.4;"></i>
+      </a>
+      <a href="https://github.com/Benkormos" target="_blank" class="oss-container">
+        <div class="oss-meta">
+          <i class="fas fa-code-branch"></i>
+          <div class="oss-details">
+            <h4>BenKormos Prod.</h4>
+            <p>Owner & Developer</p>
+          </div>
+        </div>
+        <i class="fas fa-external-link-alt" style="font-size: 0.75rem; opacity: 0.4;"></i>
+      </a>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span><i class="fas fa-code-branch"></i> Discord Bot</span>
+        <span class="badge">Status : Online</span>
+      </div>
+      <a href="https://discord.com/oauth2/authorize?client_id=1500150505689583688&permissions=8&integration_type=0&scope=bot"
+        <i class="fas fa-external-link-alt" style="font-size: 0.75rem; opacity: 0.4;"></i>
+        <div class="oss-meta">
+          <i class="fas fa-satellite"></i>
+          <div class="oss-details">
+            <h4>SYNERGYstation</h4>
+            <p>Owner & Main Developer</p>
+          </div>
+        <i class="fas fa-external-link-alt" style="font-size: 0.75rem; opacity: 0.4;"></i>
+      </a>
+    </section>
+
+  <!-- MODAL -->
+  <div class="info-modal-overlay" id="info-modal-overlay">
+    <div class="info-modal">
+      <button type="button" class="modal-close-btn" id="close-modal"><i class="fas fa-times"></i></button>
+      <div class="modal-lead-row">
+        <i id="m-icon"></i>
+        <div>
+          <h3 id="m-title">Registry Node</h3>
+          <span id="m-type">// param</span>
+        </div>
+      </div>
+      <p class="modal-desc" id="m-desc">—</p>
+      <div class="modal-use-box" id="m-use">—</div>
     </div>
+  </div>
 
-    <script>
-        // --- THEME TOGGLE ---
-        (function () {
-            var toggleBtn = document.getElementById('theme-toggle');
-            var icon = toggleBtn.querySelector('i');
+  <script>
+    // --- THEME TOGGLE ---
+    (function () {
+      var toggleBtn = document.getElementById('theme-toggle');
+      var icon = toggleBtn.querySelector('i');
 
-            function syncIcon() {
-                var current = document.documentElement.getAttribute('data-theme');
-                icon.className = current === 'light' ? 'fas fa-moon' : 'fas fa-sun';
-            }
+      function syncIcon() {
+        var current = document.documentElement.getAttribute('data-theme');
+        icon.className = current === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+      }
 
-            toggleBtn.addEventListener('click', function () {
-                var current = document.documentElement.getAttribute('data-theme');
-                var next = current === 'light' ? 'dark' : 'light';
-                document.documentElement.setAttribute('data-theme', next);
-                localStorage.setItem('synergy-theme', next);
-                syncIcon();
-            });
+      toggleBtn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var next = current === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('synergy-theme', next);
+        syncIcon();
+      });
 
-            syncIcon();
-        })();
+      syncIcon();
+    })();
 
-        // --- SPOTIFY WIDGET ---
-        (function () {
-            var widget = document.getElementById('spotify-widget');
-            var art = document.getElementById('spotify-art');
-            var trackName = document.getElementById('spotify-track-name');
+    // --- SPOTIFY WIDGET ---
+    (function () {
+      var widget = document.getElementById('spotify-widget');
+      var art = document.getElementById('spotify-art');
+      var trackName = document.getElementById('spotify-track-name');
 
-            fetch('/api/recently-played')
-                .then(function (res) {
-                    if (!res.ok) throw new Error('no data');
-                    return res.json();
-                })
-                .then(function (data) {
-                    if (!data || !data.name) throw new Error('empty');
-                    art.src = data.image || '';
-                    art.alt = data.name;
-                    trackName.textContent = data.name + ' — ' + data.artist;
-                    widget.href = data.url || '#';
-                    widget.style.display = 'flex';
-                })
-                .catch(function () {
-                    widget.style.display = 'none';
-                });
-        })();
+      fetch('/api/recently-played')
+        .then(function (res) {
+          if (!res.ok) throw new Error('no data');
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || !data.name) throw new Error('empty');
+          art.src = data.image || '';
+          art.alt = data.name;
+          trackName.textContent = data.name + ' — ' + data.artist;
+          widget.href = data.url || '#';
+          widget.style.display = 'flex';
+        })
+        .catch(function () {
+          widget.style.display = 'none';
+        });
+    })();
 
-        // --- MODAL DATA ---
-        (function () {
-            const db = {
-                html: { title: "HTML5 Engine", type: "DOM_STRUCTURE", icon: "devicon-html5-plain", color: "#e34c26", desc: "Hypertext Markup Language. The structural skeleton of web modules.", use: "TASK: Blueprint Compilation & Layout" },
-                css: { title: "CSS3 Matrix", type: "GRAPHICS_SHADING", icon: "devicon-css3-plain", color: "#264de4", desc: "Cascading Style Sheets. Controls layout, hover states, and responsive rendering.", use: "TASK: UI Formatting & Shaders" },
-                js: { title: "JavaScript Runtime", type: "ASYNC_CORE", icon: "devicon-javascript-plain", color: "#f7df1e", desc: "ECMAScript controller engine. Drives interactive execution pipelines.", use: "TASK: Event Handling & DOM Control" },
-                python: { title: "Python Engine", type: "AUTOMATION_NODE", icon: "devicon-python-plain", color: "#3776ab", desc: "Object-oriented language for automation, data streaming, and parsing.", use: "TASK: Micro-Automation & Scrapers" },
-                cpp: { title: "C++ Compiler Core", type: "NATIVE_EXECUTION", icon: "devicon-cplusplus-plain", color: "#00599c", desc: "High-speed compiled architecture for hardware abstraction.", use: "TASK: Heavy Computations & Integration" },
-                java: { title: "Java Runtime Stack", type: "JVM_ENVIRONMENT", icon: "devicon-java-plain", color: "#f89820", desc: "Cross-platform object-oriented framework running on JVM.", use: "TASK: Enterprise Logic & Backends" },
-                win10: { title: "Windows 10 Workstation", type: "PRIMARY_HOST", icon: "fab fa-windows", color: "#00a3ee", desc: "Primary operating host workstation for engineering workflows.", use: "CORE HOST: Production Workspace" },
-                macos: { title: "macOS Ventura", type: "SECONDARY_NODE", icon: "fab fa-apple", color: "#ffc837", desc: "Unix-certified workstation for diagnostic tasks and cross-compiler testing.", use: "CORE SUBHOST: Native Unix Stack" },
-            };
+    // --- MODAL DATA ---
+    (function () {
+      const db = {
+        html: { title: "HTML5 Engine", type: "DOM_STRUCTURE", icon: "devicon-html5-plain", color: "#e34c26", desc: "Hypertext Markup Language. The structural skeleton of web modules.", use: "TASK: Blueprint Compilation & Layout" },
+        css: { title: "CSS3 Matrix", type: "GRAPHICS_SHADING", icon: "devicon-css3-plain", color: "#264de4", desc: "Cascading Style Sheets. Controls layout, hover states, and responsive rendering.", use: "TASK: UI Formatting & Shaders" },
+        js: { title: "JavaScript Runtime", type: "ASYNC_CORE", icon: "devicon-javascript-plain", color: "#f7df1e", desc: "ECMAScript controller engine. Drives interactive execution pipelines.", use: "TASK: Event Handling & DOM Control" },
+        python: { title: "Python Engine", type: "AUTOMATION_NODE", icon: "devicon-python-plain", color: "#3776ab", desc: "Object-oriented language for automation, data streaming, and parsing.", use: "TASK: Micro-Automation & Scrapers" },
+        win10: { title: "Windows 10 Workstation", type: "PRIMARY_HOST", icon: "fab fa-windows", color: "#00a3ee", desc: "Primary operating host workstation for engineering workflows.", use: "CORE HOST: Production Workspace" },
+        macos: { title: "macOS Ventura", type: "SECONDARY_NODE", icon: "fab fa-apple", color: "#ffc837", desc: "Unix-certified workstation for diagnostic tasks and cross-compiler testing.", use: "CORE SUBHOST: Native Unix Stack" },
+        win11: { title: "Windows Server", type: "SANDBOX", icon: "fab fa-windows", color: "#0078d4", desc: "Windows Server environment for testing and sandboxing.", use: "TASK: Isolated Testing" },
+        ubuntu: { title: "KDE Plasma / Ubuntu", type: "BACKEND_NODE", icon: "fab fa-linux", color: "#e95420", desc: "Ubuntu 24.04 with KDE Plasma for backend automation and cronjobs.", use: "TASK: Automation & Cron" }
+      };
 
-            const overlay = document.getElementById('info-modal-overlay');
-            const closeBtn = document.getElementById('close-modal');
-            const mIcon = document.getElementById('m-icon');
-            const mTitle = document.getElementById('m-title');
-            const mType = document.getElementById('m-type');
-            const mDesc = document.getElementById('m-desc');
-            const mUse = document.getElementById('m-use');
+      const overlay = document.getElementById('info-modal-overlay');
+      const closeBtn = document.getElementById('close-modal');
+      const mIcon = document.getElementById('m-icon');
+      const mTitle = document.getElementById('m-title');
+      const mType = document.getElementById('m-type');
+      const mDesc = document.getElementById('m-desc');
+      const mUse = document.getElementById('m-use');
 
-            document.querySelectorAll('[data-node]').forEach((node) => {
-                node.addEventListener('click', () => {
-                    const key = node.getAttribute('data-node');
-                    const data = db[key];
-                    if (!data) return;
+      document.querySelectorAll('[data-node]').forEach((node) => {
+        node.addEventListener('click', () => {
+          const key = node.getAttribute('data-node');
+          const data = db[key];
+          if (!data) return;
 
-                    mIcon.className = data.icon;
-                    mIcon.style.color = data.color;
-                    mTitle.textContent = data.title;
-                    mType.textContent = `// ${data.type}`;
-                    mDesc.textContent = data.desc;
-                    mUse.textContent = data.use;
+          mIcon.className = data.icon;
+          mIcon.style.color = data.color;
+          mTitle.textContent = data.title;
+          mType.textContent = `// ${data.type}`;
+          mDesc.textContent = data.desc;
+          mUse.textContent = data.use;
 
-                    overlay.classList.add('active');
-                });
-            });
+          overlay.classList.add('active');
+        });
+      });
 
-            closeBtn.addEventListener('click', () => overlay.classList.remove('active'));
-            overlay.addEventListener('click', (e) => {
-                if (e.target === overlay) overlay.classList.remove('active');
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') overlay.classList.remove('active');
-            });
-        })();
-    </script>
+      closeBtn.addEventListener('click', () => overlay.classList.remove('active'));
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.classList.remove('active');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') overlay.classList.remove('active');
+      });
+    })();
+  </script>
 </body>
 </html>
