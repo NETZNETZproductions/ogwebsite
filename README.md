@@ -1,4 +1,4 @@
-# 🌐 SynergyStation Hub & Profiles
+# 🌐 NetzNetz Hub & Profiles
 
 Welcome to the central Link-in-Bio and Project Showcase Hub of **SynergyStation**! This is a clean, modern, and mobile-responsive website built with pure HTML, CSS, and JavaScript, hosted completely for free via **GitHub Pages**.
 
